@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Review-Wise",
+  "description": "AI 쇼핑 리뷰 분석 비서",
+  "version": "1.0.0",
+  "icons": {
+    "16": "public/icons/icon-16.png",
+    "48": "public/icons/icon-48.png",
+    "128": "public/icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_icon": {
+      "16": "public/icons/icon-16.png",
+      "48": "public/icons/icon-48.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background/index.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.coupang.com/vp/products/*",
+        "https://m.coupang.com/vm/products/*",
+        "https://search.shopping.naver.com/*",
+        "https://shopping.naver.com/ns/all/*",
+        "https://smartstore.naver.com/*",
+        "https://brand.naver.com/*"
+      ],
+      "js": ["src/content/index.ts"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": ["storage", "activeTab", "tabs", "scripting"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*"]
+}

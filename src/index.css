@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0052CC;
+  --color-primary-light: #2684FF;
+  --color-primary-dark: #003D99;
+  --color-neutral: #8993A4;
+  --color-surface: #F4F5F7;
+  --color-text: #172B4D;
+  --color-positive: #36B37E;
+  --color-negative: #FF5630;
+}
+
+.glow-blue {
+  box-shadow: 0 0 12px rgba(0, 82, 204, 0.4);
+}
+
+.glow-blue-hover:hover {
+  box-shadow: 0 0 16px rgba(0, 82, 204, 0.6);
+}
